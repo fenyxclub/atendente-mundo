@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1419">
+<title>Atendente no WhatsApp</title>
+<style>
+:root{--bg:#161D24;--deep:#0F1419;--card:#212C36;--wash:#2A3742;--line:#35434F;--ink:#E8ECEE;--soft:#A7B2BA;--t:#19B5A5;--on:#0B2E2A;--warn:#F2B84B;--bad:#F07A6E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--deep);padding:max(16px,env(safe-area-inset-top)) 18px 18px;border-radius:0 0 24px 24px}
+h1{margin:0;font-size:25px;font-weight:650}
+.sub{color:var(--soft);font-size:14px;margin-top:2px}
+.demo{background:var(--wash);border:1px dashed var(--warn);color:var(--warn);font-size:13px;border-radius:10px;padding:6px 10px;margin-top:10px}
+main{padding:16px 16px 90px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--t);border-radius:16px;padding:16px;margin-bottom:14px}
+.card.al{border-top-color:var(--warn)}
+h2{margin:0 0 10px;font-size:18px;font-weight:600}
+h3{margin:14px 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
+label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,textarea:focus{outline:2px solid var(--t)}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:11px 14px;border:1px solid var(--soft);background:transparent;color:var(--ink);min-height:44px}
+button.p{background:var(--t);border-color:var(--t);color:var(--on);font-weight:650}
+button.g{border-color:var(--line);color:var(--soft)}
+button.sm{min-height:36px;padding:7px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tit{font-weight:650;font-size:17px}
+.why{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.note{font-size:13px;color:var(--soft)}
+.bad{color:var(--bad)}.good{color:var(--t)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--deep);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px max(10px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+nav button{border:0;min-height:48px;color:var(--soft);background:none;border-radius:14px;font-size:14px;padding:8px 2px}
+nav button[aria-current=page]{background:var(--t);color:var(--on);font-weight:650}
+.hide{display:none}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:2px 9px;background:var(--wash);color:var(--t);margin-right:6px}
+.tag.w{color:var(--warn)}
+.tag.b{color:var(--bad)}
+.stage{border-top:1px solid var(--line);padding:10px 0}
+.stage .m{color:var(--soft);font-size:14px}
+.proof{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin-top:8px}
+.bar{height:10px;border-radius:99px;background:var(--wash);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--t)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--t);color:var(--on);padding:10px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+#toast.on{opacity:1}
+.legal{background:var(--wash);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--bad);margin-bottom:14px}
+
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;margin:8px 0;white-space:pre-wrap;font-size:15px}.me{background:var(--t);color:var(--on);margin-left:auto}.bot{background:var(--wash);border:1px solid var(--line)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{min-height:36px;padding:6px 10px;font-size:14px;border-radius:99px}select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+</style>
+</head>
+<body>
+<header><h1>Atendente no WhatsApp</h1><div class="sub">Respostas prontas para colar no seu WhatsApp</div><div class="demo">Modelo grátis: você preenche e cola no seu WhatsApp Business. Não conecta nada, não usa IA nem serviço pago. O simulador é só para testar.</div><div id="exb" class="demo hide" style="margin-top:6px">Exemplo com dados fictícios (Confeitaria Doce Maré).</div></header>
+<main>
+<section id="t-dados">
+<div class="card"><h2>Seu negócio</h2><p class="note">Fica só neste aparelho.</p>
+<label>Nome do negócio</label><input id="n-nome">
+<label>Seu WhatsApp com DDD (para testar)</label><input id="n-zap" inputmode="tel" placeholder="71 90000-0000">
+<label>Horário de atendimento</label><input id="n-hor" placeholder="Seg a sáb, 9h às 18h">
+<label>Endereço ou área que atende</label><input id="n-end">
+<label>Formas de pagamento</label><input id="n-pag" placeholder="Pix, cartão, dinheiro">
+<label>Como funciona o pedido ou agendamento</label><textarea id="n-ped" placeholder="Ex.: encomendas com 2 dias de antecedência, sinal de 50% no Pix"></textarea>
+<label>Preços (um por linha: item - valor)</label><textarea id="n-pre" placeholder="Bolo de pote - R$ 12&#10;Torta inteira - R$ 80"></textarea>
+<div class="row" style="margin-top:12px"><button class="p" id="n-save">Salvar e gerar</button><button class="g" id="n-ex">Ver exemplo</button><button class="g" id="n-clr">Apagar</button></div></div>
+</section>
+<section id="t-msgs" class="hide"><div id="lista"></div>
+<div class="card"><h2>Como colar no WhatsApp Business</h2><p class="note">1. Toque em Copiar na mensagem.<br>2. No WhatsApp Business, abra Configurações, depois Ferramentas comerciais.<br>3. Cole em "Mensagem de saudação", "Mensagem de ausência" ou "Respostas rápidas" (nas respostas rápidas, escolha um atalho como /preco).<br>Os nomes dos menus podem mudar um pouco conforme a versão do app.</p></div></section>
+<section id="t-sim" class="hide"><div class="card"><h2>Simulador</h2><p class="note">Escreva como se fosse um cliente (ex.: "qual o preço?", "que horas abre?"). Mostra qual resposta pronta serviria. É simulação, não responde no seu WhatsApp.</p><div id="log"></div><div class="row"><input id="q" placeholder="Mensagem do cliente" style="flex:1"><button class="p" id="send">Testar</button></div></div></section>
+</main>
+<nav style="grid-template-columns:repeat(3,1fr)"><button data-t="dados" aria-current="page">Seu negócio</button><button data-t="msgs">Mensagens</button><button data-t="sim">Simulador</button></nav>
+<div id="toast"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var EX=false,KEY='atendente.v1';try{EX=localStorage.getItem('atendente.mode')==='ex'}catch(e){}
+var F=['nome','zap','hor','end','pag','ped','pre'];
+var EXD={nome:'Confeitaria Doce Maré',zap:'71 90000-0000',hor:'Seg a sáb, 9h às 18h',end:'Entrego em Salvador (Pituba e arredores)',pag:'Pix e cartão',ped:'Encomendas com 2 dias de antecedência. Sinal de 50% no Pix.',pre:'Bolo de pote - R$ 12\nTorta inteira - R$ 80\nBrigadeiro (cento) - R$ 90'};
+var D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(EX)D=EXD;
+function toast(t){var e=$('toast');e.textContent=t;e.className='on';setTimeout(function(){e.className=''},2000)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function build(){
+  var n=D.nome||'nosso negócio',m=[];
+  m.push({t:'Mensagem de saudação',a:'',k:['oi','ola','bom dia','boa tarde','boa noite','hi','hello','hey','good morning','good afternoon','good evening','hola'],x:'Olá! Bem-vindo(a) à '+n+'. Como posso ajudar? Se quiser, diga "preço", "horário", "endereço" ou "pedido".'});
+  m.push({t:'Mensagem de ausência',a:'',k:[],x:'Olá! A '+n+' está fora do horário agora'+(D.hor?' (atendemos: '+D.hor+')':'')+'. Deixe sua mensagem que respondemos assim que possível. Obrigado!'});
+  if(D.pre)m.push({t:'Resposta rápida: preços',a:'/preco',k:['preco','valor','quanto','custa','tabela','cardapio','price','cost','how much','menu'],x:'Nossos preços:\n'+D.pre});
+  if(D.hor)m.push({t:'Resposta rápida: horário',a:'/horario',k:['horario','hora','abre','fecha','funciona','aberto','hour','open','close','time'],x:'Nosso horário: '+D.hor+'.'});
+  if(D.end)m.push({t:'Resposta rápida: endereço',a:'/endereco',k:['endereco','onde','local','fica','entrega','entregam','address','where','location','delivery','deliver'],x:'Atendimento: '+D.end+'.'});
+  if(D.pag)m.push({t:'Resposta rápida: pagamento',a:'/pagamento',k:['pagamento','pagar','pix','cartao','dinheiro','payment','pay','card','cash'],x:'Aceitamos: '+D.pag+'.'});
+  if(D.ped)m.push({t:'Resposta rápida: como pedir',a:'/pedido',k:['pedido','pedir','encomenda','agendar','agendamento','reserva','marcar','order','book','booking','reserve','reservation','schedule'],x:'Como pedir: '+D.ped});
+  return m}
+function render(){
+  var L=$('lista');L.innerHTML='';
+  if(!D.nome){L.innerHTML='<div class="card"><div class="note">Preencha "Seu negócio" e toque em Salvar e gerar.</div></div>';return}
+  build().forEach(function(x){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML='<div class="tit">'+esc(x.t)+(x.a?' <span class="tag">'+x.a+'</span>':'')+'</div><div class="proof" style="white-space:pre-wrap">'+esc(x.x)+'</div>';
+    var r=document.createElement('div');r.className='row';r.style.marginTop='8px';
+    var b=document.createElement('button');b.className='p sm';b.textContent='Copiar';b.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x.x).then(function(){toast('Copiado')},function(){prompt('Copie',x.x)})}else prompt('Copie',x.x)};r.appendChild(b);
+    var z=String(D.zap||'').replace(/\D/g,'');if(z.length>=10){if(z.length<=11)z='55'+z;var w=document.createElement('button');w.className='g sm';w.textContent='Mandar para mim (testar)';w.onclick=function(){window.open('https://wa.me/'+z+'?text='+encodeURIComponent(x.x),'_blank')};r.appendChild(w)}
+    c.appendChild(r);$('lista').appendChild(c)})}
+function add(cls,t){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;$('log').appendChild(d)}
+function test(){var q=$('q').value.trim();if(!q)return;add('me',q);var n=norm(q),best=null;
+  build().forEach(function(x){x.k.forEach(function(w){if(!best&&new RegExp('(^|\\W)'+w).test(n))best=x})});
+  add('bot',best?best.x:'Não achei uma resposta pronta para isso. Preencha mais campos em "Seu negócio" ou responda você mesmo.');$('q').value=''}
+$('send').onclick=test;$('q').onkeydown=function(e){if(e.key==='Enter')test()};
+function fillForm(){F.forEach(function(k){$('n-'+k).value=D[k]||''});$('exb').classList.toggle('hide',!EX);if(EX)$('n-ex').textContent='Sair do exemplo'}
+$('n-save').onclick=function(){if(EX){toast('Saia do exemplo para salvar os seus');return}F.forEach(function(k){D[k]=$('n-'+k).value.trim()});if(!D.nome){toast('Digite o nome do negócio');return}try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}render();toast('Salvo. Veja em Mensagens');document.querySelector('nav button[data-t=msgs]').click()};
+$('n-ex').onclick=function(){try{localStorage.setItem('atendente.mode',EX?'':'ex')}catch(e){}location.reload()};
+$('n-clr').onclick=function(){if(confirm('Apagar os dados deste aparelho?')){try{localStorage.removeItem(KEY);localStorage.setItem('atendente.mode','')}catch(e){}location.reload()}};
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button').forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','page');['dados','msgs','sim'].forEach(function(v){$('t-'+v).classList.toggle('hide',v!==b.dataset.t)})}});
+fillForm();render();
+})();
+</script>
+<script>
+window.__mI18n=1;
+var DICT={
+"Atendente no WhatsApp":["WhatsApp attendant","Atendente en WhatsApp"],
+"Respostas prontas para colar no seu WhatsApp":["Ready-made replies to paste into your WhatsApp","Respuestas listas para pegar en tu WhatsApp"],
+"Modelo grátis: você preenche e cola no seu WhatsApp Business. Não conecta nada, não usa IA nem serviço pago. O simulador é só para testar.":["Free template: you fill it in and paste it into your WhatsApp Business. It connects nothing, uses no AI or paid service. The simulator is just for testing.","Plantilla gratis: tú la completas y la pegas en tu WhatsApp Business. No conecta nada, no usa IA ni servicio pago. El simulador es solo para probar."],
+"Exemplo com dados fictícios (Confeitaria Doce Maré).":["Sample with fictitious data (Confeitaria Doce Maré).","Ejemplo con datos ficticios (Confeitaria Doce Maré)."],
+"Seu negócio":["Your business","Tu negocio"],
+"Fica só neste aparelho.":["It stays only on this device.","Queda solo en este aparato."],
+"Nome do negócio":["Business name","Nombre del negocio"],
+"Seu WhatsApp com DDD (para testar)":["Your WhatsApp with area code (to test)","Tu WhatsApp con código de área (para probar)"],
+"Horário de atendimento":["Business hours","Horario de atención"],
+"Endereço ou área que atende":["Address or area you serve","Dirección o zona que atiendes"],
+"Formas de pagamento":["Payment methods","Formas de pago"],
+"Como funciona o pedido ou agendamento":["How ordering or booking works","Cómo funciona el pedido o la reserva"],
+"Preços (um por linha: item - valor)":["Prices (one per line: item - price)","Precios (uno por línea: artículo - precio)"],
+"Salvar e gerar":["Save and generate","Guardar y generar"],
+"Ver exemplo":["See a sample","Ver un ejemplo"],
+"Apagar":["Delete","Borrar"],
+"Como colar no WhatsApp Business":["How to paste into WhatsApp Business","Cómo pegar en WhatsApp Business"],
+"1. Toque em Copiar na mensagem.":["1. Tap Copy on the message.","1. Toca Copiar en el mensaje."],
+"2. No WhatsApp Business, abra Configurações, depois Ferramentas comerciais.":["2. In WhatsApp Business, open Settings, then Business tools.","2. En WhatsApp Business, abre Configuración y luego Herramientas comerciales."],
+"3. Cole em \"Mensagem de saudação\", \"Mensagem de ausência\" ou \"Respostas rápidas\" (nas respostas rápidas, escolha um atalho como /preco).":["3. Paste into \"Greeting message\", \"Away message\" or \"Quick replies\" (for quick replies, pick a shortcut like /price).","3. Pega en \"Mensaje de saludo\", \"Mensaje de ausencia\" o \"Respuestas rápidas\" (en las respuestas rápidas, elige un atajo como /precio)."],
+"Os nomes dos menus podem mudar um pouco conforme a versão do app.":["Menu names may change a little depending on the app version.","Los nombres de los menús pueden cambiar un poco según la versión de la app."],
+"Simulador":["Simulator","Simulador"],
+"Escreva como se fosse um cliente (ex.: \"qual o preço?\", \"que horas abre?\"). Mostra qual resposta pronta serviria. É simulação, não responde no seu WhatsApp.":["Write as if you were a client (e.g. \"what's the price?\", \"what time do you open?\"). It shows which ready reply would fit. It's a simulation, it doesn't reply on your WhatsApp.","Escribe como si fueras un cliente (ej.: \"¿cuál es el precio?\", \"¿a qué hora abren?\"). Muestra qué respuesta lista serviría. Es simulación, no responde en tu WhatsApp."],
+"Testar":["Test","Probar"],
+"Mensagens":["Messages","Mensajes"],
+"Preencha \"Seu negócio\" e toque em Salvar e gerar.":["Fill in \"Your business\" and tap Save and generate.","Completa \"Tu negocio\" y toca Guardar y generar."],
+"Seg a sáb, 9h às 18h":["Mon to Sat, 9am to 6pm","Lun a sáb, 9h a 18h"],
+"Pix, cartão, dinheiro":["Pix, card, cash","Pix, tarjeta, efectivo"],
+"Ex.: encomendas com 2 dias de antecedência, sinal de 50% no Pix":["E.g.: orders 2 days ahead, 50% deposit via Pix","Ej.: pedidos con 2 días de antelación, señal del 50% por Pix"],
+"Bolo de pote - R$ 12\nTorta inteira - R$ 80":["Cupcake in a cup - R$ 12\nWhole pie - R$ 80","Bizcocho en vaso - R$ 12\nTarta entera - R$ 80"],
+"Mensagem do cliente":["Client message","Mensaje del cliente"],
+"Confeitaria Doce Maré":["Doce Maré Bakery","Confitería Doce Maré"],
+"Entrego em Salvador (Pituba e arredores)":["I deliver in Salvador (Pituba and surroundings)","Entrego en Salvador (Pituba y alrededores)"],
+"Pix e cartão":["Pix and card","Pix y tarjeta"],
+"Encomendas com 2 dias de antecedência. Sinal de 50% no Pix.":["Orders 2 days ahead. 50% deposit via Pix.","Pedidos con 2 días de antelación. Señal del 50% por Pix."],
+"Bolo de pote - R$ 12\\nTorta inteira - R$ 80\\nBrigadeiro (cento) - R$ 90":["Cupcake in a cup - R$ 12\\nWhole pie - R$ 80\\nBrigadeiro (100 units) - R$ 90","Bizcocho en vaso - R$ 12\\nTarta entera - R$ 80\\nBrigadeiro (ciento) - R$ 90"],
+"Mensagem de saudação":["Greeting message","Mensaje de saludo"],
+"Mensagem de ausência":["Away message","Mensaje de ausencia"],
+"Resposta rápida: preços":["Quick reply: prices","Respuesta rápida: precios"],
+"Resposta rápida: horário":["Quick reply: hours","Respuesta rápida: horario"],
+"Resposta rápida: endereço":["Quick reply: address","Respuesta rápida: dirección"],
+"Resposta rápida: pagamento":["Quick reply: payment","Respuesta rápida: pago"],
+"Resposta rápida: como pedir":["Quick reply: how to order","Respuesta rápida: cómo pedir"],
+"bom dia":["good morning","buenos días"],
+"boa tarde":["good afternoon","buenas tardes"],
+"boa noite":["good evening","buenas noches"],
+"nosso negócio":["our business","nuestro negocio"],
+"Copiar":["Copy","Copiar"],
+"Copiado":["Copied","Copiado"],
+"Copie":["Copy","Copia"],
+"Mandar para mim (testar)":["Send to me (test)","Enviarme a mí (probar)"],
+"Não achei uma resposta pronta para isso. Preencha mais campos em \"Seu negócio\" ou responda você mesmo.":["No ready reply found for that. Fill in more fields in \"Your business\" or answer yourself.","No encontré una respuesta lista para eso. Completa más campos en \"Tu negocio\" o responde tú mismo."],
+"Sair do exemplo":["Exit the sample","Salir del ejemplo"],
+"Saia do exemplo para salvar os seus":["Exit the sample to save your own","Sal del ejemplo para guardar los tuyos"],
+"Digite o nome do negócio":["Enter the business name","Escribe el nombre del negocio"],
+"Salvo. Veja em Mensagens":["Saved. See Messages","Guardado. Ver en Mensajes"],
+"Apagar os dados deste aparelho?":["Delete the data from this device?","¿Borrar los datos de este aparato?"]
+};
+var RULES=[
+[/^Olá! Bem-vindo\(a\) à /,["Hello! Welcome to ","¡Hola! Bienvenido(a) a "]],
+[/\. Como posso ajudar\? Se quiser, diga "preço", "horário", "endereço" ou "pedido"\./,[". How can I help? If you want, say \"price\", \"hours\", \"address\" or \"order\".",". ¿Cómo puedo ayudar? Si quieres, di \"precio\", \"horario\", \"dirección\" o \"pedido\"."]],
+[/^Olá! A /,["Hello! ","¡Hola! "]],
+[/ está fora do horário agora/,[" is outside business hours now"," está fuera del horario ahora"]],
+[/ \(atendemos: /,[" (we serve: "," (atendemos: "]],
+[/\. Deixe sua mensagem que respondemos assim que possível\. Obrigado!/,[". Leave your message and we'll reply as soon as possible. Thank you!",". Deja tu mensaje y responderemos lo antes posible. ¡Gracias!"]],
+[/Nossos preços:\\n/,["Our prices:\\n","Nuestros precios:\\n"]],
+[/^Nosso horário: /,["Our hours: ","Nuestro horario: "]],
+[/^Atendimento: /,["We serve: ","Atendemos: "]],
+[/^Aceitamos: /,["We accept: ","Aceptamos: "]],
+[/^Como pedir: /,["How to order: ","Cómo pedir: "]]
+];
+
+(function(){
+if(window.__mI18n)return;window.__mI18n=1;
+var LANG="";
+try{LANG=localStorage.getItem("mundo-lang")||""}catch(e){}
+if(LANG!=="pt"&&LANG!=="en"&&LANG!=="es"){LANG=(navigator.language||"pt").slice(0,2).toLowerCase();if(LANG!=="pt"&&LANG!=="es")LANG="en"}
+var LI=(LANG==="en")?0:1;
+var LOCALE={pt:"pt-BR",en:"en-US",es:"es-ES"}[LANG];
+function tr(s){if(LANG==="pt"||s==null)return s;s=String(s);var d=DICT[s];if(d)return d[LI];
+ for(var i=0;i<RULES.length;i++){var re=RULES[i][0];re.lastIndex=0;if(re.test(s)){re.lastIndex=0;s=s.replace(re,RULES[i][1][LI]);if(DICT[s])return DICT[s][LI]}}
+ var DW={en:{"janeiro":"January","fevereiro":"February","março":"March","abril":"April","maio":"May","junho":"June","julho":"July","agosto":"August","setembro":"September","outubro":"October","novembro":"November","dezembro":"December","segunda-feira":"Monday","terça-feira":"Tuesday","quarta-feira":"Wednesday","quinta-feira":"Thursday","sexta-feira":"Friday","sábado":"Saturday","domingo":"Sunday"},es:{"janeiro":"enero","fevereiro":"febrero","março":"marzo","maio":"mayo","junho":"junio","julio":"julio","agosto":"agosto","setembro":"septiembre","outubro":"octubre","novembro":"noviembre","dezembro":"diciembre","segunda-feira":"lunes","terça-feira":"martes","quarta-feira":"miércoles","quinta-feira":"jueves","sexta-feira":"viernes","sábado":"sábado","domingo":"domingo"}};
+ s=s.replace(/janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira|sábado|domingo/g,function(w){return DW[LANG][w]||w});
+ if(LANG==="en")s=s.replace(/(\d+) de ([A-Z][a-z]+)/g,"$2 $1");
+ return s}
+function trUrl(u){var m=/^(https?:\/\/wa\.me\/\d+\?text=)([\s\S]*)$/.exec(u||"");if(!m)return u;try{return m[1]+encodeURIComponent(tr(decodeURIComponent(m[2])))}catch(e){return u}}
+if(LANG!=="pt"){
+ var DP=Date.prototype,NP=Number.prototype,_td=DP.toLocaleDateString,_ts=DP.toLocaleString,_ns=NP.toLocaleString;
+ DP.toLocaleDateString=function(l,o){return _td.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ DP.toLocaleString=function(l,o){return _ts.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ NP.toLocaleString=function(l,o){return _ns.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ var _cf=window.confirm,_pr=window.prompt,_al=window.alert,_op=window.open;
+ window.confirm=function(m){return _cf.call(window,tr(m))};
+ window.prompt=function(m,d){return _pr.call(window,tr(m),d)};
+ window.alert=function(m){return _al.call(window,tr(m))};
+ window.open=function(u,t,f){return _op.call(window,trUrl(u),t,f)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){var _cw=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=function(t){return _cw(tr(t))}}
+}
+function trEl(e){
+ if(e.nodeType===3){var t=e.nodeValue,tt=t.replace(/^\s+|\s+$/g,"");if(!tt)return;var r=tr(tt);if(r!==tt)e.nodeValue=t.replace(tt,r);return}
+ if(e.nodeType!==1)return;
+ var tag=e.tagName;
+ if(tag==="SCRIPT"||tag==="STYLE"||tag==="NOSCRIPT")return;
+ if(tag==="OPTION"&&!e.hasAttribute("value"))e.setAttribute("value",e.textContent);
+ if(e.hasAttribute("placeholder")){var p=e.getAttribute("placeholder"),rp=tr(p);if(rp!==p)e.setAttribute("placeholder",rp)}
+ if(e.hasAttribute("title")){var ti=e.getAttribute("title"),rt=tr(ti);if(rt!==ti)e.setAttribute("title",rt)}
+ if(e.hasAttribute("aria-label")){var a=e.getAttribute("aria-label"),ra=tr(a);if(ra!==a)e.setAttribute("aria-label",ra)}
+ if(e.hasAttribute("href")){var h=e.getAttribute("href"),rh=trUrl(h);if(rh!==h)e.setAttribute("href",rh)}
+ if(tag==="INPUT"||tag==="TEXTAREA"){var v=e.value,dv=DICT[v];if(dv)e.value=dv[LI]}
+ var kids=e.childNodes;for(var i=0;i<kids.length;i++)trEl(kids[i]);
+}
+function trAll(){if(LANG==="pt")return;trEl(document.documentElement);var t=tr(document.title);if(t!==document.title)document.title=t}
+if(typeof MutationObserver!=="undefined"){var obs=new MutationObserver(function(ms){if(LANG==="pt")return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="characterData")trEl(m.target);else if(m.addedNodes)for(var j=0;j<m.addedNodes.length;j++)trEl(m.addedNodes[j])}});obs.observe(document.documentElement,{subtree:true,childList:true,characterData:true})}
+trAll();
+try{
+ var st=document.createElement("style");st.textContent=".mundo-langs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.mundo-langs button{min-height:32px;padding:4px 12px;font-size:13px;border-radius:99px;border:1px solid var(--soft,#A7B2BA);background:transparent;color:var(--soft,#A7B2BA);cursor:pointer}.mundo-langs button.on{background:var(--t,#19B5A5);border-color:var(--t,#19B5A5);color:var(--on,#0B2E2A);font-weight:650}";document.head.appendChild(st);
+ var hd=document.querySelector("header");
+ if(hd){var bar=document.createElement("div");bar.className="mundo-langs";
+  [["pt","Português"],["en","English"],["es","Español"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];if(x[0]===LANG)b.className="on";b.onclick=function(){try{localStorage.setItem("mundo-lang",x[0])}catch(e){}location.reload()};bar.appendChild(b)});
+  hd.appendChild(bar)}
+ document.documentElement.lang=(LANG==="pt")?"pt-BR":LANG;
+}catch(e){}
+})();
+
+</script>
+</body>
+</html>
